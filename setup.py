@@ -1,10 +1,13 @@
 from setuptools import setup, find_packages
 
+# Setup script for the "find-duplicate" package.
+# This script defines the package metadata, dependencies, and entry points.
+
 setup(
-    name="find-duplicate",
-    version="1.0",
-    packages=find_packages(where="src"),  # Ищем пакеты только в src
-    package_dir={"": "src"},             # Указываем, что корень пакетов - src
+    name="find-duplicate",  # The name of the package.
+    version="1.0",  # The version of the package.
+    packages=find_packages(where="src"),  # Search for packages only in the "src" directory.
+    package_dir={"": "src"},  # Specify that the root of the packages is the "src" directory.
     install_requires=[
         "click",
         "Pillow",
@@ -12,10 +15,10 @@ setup(
         "psutil",
     ],
     entry_points={
+        # Define the CLI entry point for the package.
         "console_scripts": [
-            "find-duplicate=cli.cli:cli",
+            "find-duplicate=cli.cli:cli",  # Maps the "find-duplicate" command to the CLI function.
         ],
     },
-    include_package_data=True,  # Включаем дополнительные файлы из MANIFEST.in
-
+    include_package_data=True,  # Include additional files specified in MANIFEST.in.
 )

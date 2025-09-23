@@ -7,42 +7,53 @@ from core.model.replace_file import ReplaceFile
 
 
 class MetadataManager:
+    """
+    Manages metadata for tracking file movements, including saving, loading, and cleaning metadata files.
+
+    Attributes:
+        metadata_path (Path): Path to the metadata file.
+    """
+
     def __init__(self, metadata_path: Path):
         """
-        Инициализация менеджера для работы с метаданными.
+        Initializes the MetadataManager with the specified metadata file path.
 
-        :param metadata_path: Путь к файлу, где будут храниться метаданные.
+        Args:
+            metadata_path (Path): Path to the metadata file.
         """
         self.metadata_path = metadata_path
 
     def metadata_exists(self) -> bool:
-        # todo: перенести отсюда
         """
-        Проверяет существование файла метаданных.
+        Checks if the metadata file exists.
 
-        :return: True, если файл метаданных существует, иначе False.
+        Returns:
+            bool: True if the metadata file exists, False otherwise.
         """
         return self.metadata_path.exists()
 
     def clean_metadata(self):
         """
-        Очищает файл метаданных, если он существует.
+        Deletes the metadata file if it exists.
         """
         if self.metadata_exists():
             try:
                 self.metadata_path.unlink()
-                logging.info(f"Файл метаданных {self.metadata_path} очищен.")
+                logging.info(f"Metadata file '{self.metadata_path}' has been deleted.")
             except Exception as e:
-                logging.error(f"Ошибка при очистке файла метаданных {self.metadata_path}: {e}")
+                logging.error(f"Error while deleting metadata file '{self.metadata_path}': {e}")
         else:
-            logging.info(f"Файл метаданных {self.metadata_path} не существует. Очистка не требуется.")
+            logging.info(f"Metadata file '{self.metadata_path}' does not exist. No cleanup required.")
 
     def save_metadata(self, replace_files: list[ReplaceFile]) -> None:
         """
-        Сохраняет метаданные в файл.
+        Saves metadata to a file.
+
+        Args:
+            replace_files (list[ReplaceFile]): A list of ReplaceFile objects to save.
         """
         try:
-            # Convert ReplaceFile objects to dicts and convert Path objects to strings
+            # Serialize ReplaceFile objects to dictionaries with string paths
             def serialize_replace_file(rf: ReplaceFile):
                 data = asdict(rf)
                 data['old_file_path'] = str(data['old_file_path'])
@@ -53,14 +64,16 @@ class MetadataManager:
 
             with open(self.metadata_path, "w", encoding="utf-8") as file:
                 json.dump(data_to_save, file, indent=4, ensure_ascii=False)
-            logging.info(f"Метаданные успешно сохранены в {self.metadata_path}.")
+            logging.info(f"Metadata successfully saved to '{self.metadata_path}'.")
         except Exception as e:
-            logging.error(f"Ошибка при сохранении метаданных в {self.metadata_path}: {e}")
+            logging.error(f"Error while saving metadata to '{self.metadata_path}': {e}")
 
     def load_metadata(self) -> list[ReplaceFile]:
         """
-        Загружает метаданные из файла.
-        :return: Список объектов ReplaceFile.
+        Loads metadata from a file.
+
+        Returns:
+            list[ReplaceFile]: A list of ReplaceFile objects loaded from the metadata file.
         """
         if not self.metadata_exists():
             logging.warning(f"Metadata file '{self.metadata_path}' not found.")
@@ -71,10 +84,11 @@ class MetadataManager:
                 data = json.load(file)
                 replace_files = []
                 for item in data:
+                    # Convert string paths back to Path objects
                     item['old_file_path'] = Path(item['old_file_path'])
                     item['new_file_path'] = Path(item['new_file_path'])
                     replace_files.append(ReplaceFile(**item))
-                logging.info(f"Metadata has been successfully loaded from '{self.metadata_path}'.")
+                logging.info(f"Metadata successfully loaded from '{self.metadata_path}'.")
                 return replace_files
         except json.JSONDecodeError as e:
             logging.error(f"JSON decoding error in metadata file '{self.metadata_path}': {e}")
