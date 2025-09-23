@@ -37,13 +37,15 @@ def cli():
                                 path_type=pathlib.Path,
                                 resolve_path=True))
 @click.option("-y", "--yes", is_flag=True, help="Автоматически подтверждать все запросы")
-def find_dupl(path: Optional[Path],
-              yes: bool):
+def find_dupl(path: Optional[Path], yes: bool):
     """
     Найти и переместить дубликаты изображений.
 
     PATH - Путь к директории, где будут найдены дубликаты.
     """
+    if path is not None:
+        path = path.expanduser()
+
     # Установка директории по умолчанию
     path = path or Path.cwd()
     click.secho(f"Поиск дубликатов в директории: {path}", fg="blue")
