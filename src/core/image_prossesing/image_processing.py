@@ -8,7 +8,7 @@ from PIL import Image
 from PIL import ImageFile
 
 from core.model.image_data import ImageData
-from utils import get_optimized_thread_count
+from utils.utils import get_optimized_thread_count
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 

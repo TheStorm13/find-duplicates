@@ -16,4 +16,6 @@ setup(
             "find-duplicate=cli.cli:cli",
         ],
     },
+    include_package_data=True,  # Включаем дополнительные файлы из MANIFEST.in
+
 )
