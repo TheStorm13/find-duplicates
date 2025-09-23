@@ -41,7 +41,7 @@ def cli():
                                 path_type=pathlib.Path,
                                 resolve_path=True))
 @click.option("-y", "--yes", is_flag=True, help="Автоматически подтверждать все запросы")
-def find_dupl(path: Optional[Path], yes: bool):
+def find_duplicates(path: Optional[Path], yes: bool):
     """
     Find and move duplicate images.
 
@@ -88,7 +88,7 @@ def find_dupl(path: Optional[Path], yes: bool):
                                 dir_okay=True,
                                 path_type=pathlib.Path,
                                 resolve_path=True))
-def return_dupl(path):
+def return_duplicates(path):
     """
     Return duplicate images to their original location.
 
