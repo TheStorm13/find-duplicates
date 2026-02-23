@@ -8,6 +8,7 @@ setup(
     version="1.0",  # The version of the package.
     packages=find_packages(where="src"),  # Search for packages only in the "src" directory.
     package_dir={"": "src"},  # Specify that the root of the packages is the "src" directory.
+    py_modules=["config"],
     install_requires=[
         "click",
         "Pillow",
